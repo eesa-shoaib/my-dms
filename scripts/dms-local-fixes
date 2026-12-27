@@ -137,6 +137,127 @@ patches = [
             size: parent.width
             color: Theme.secondary''',
     ),
+    (
+        "DCommon/Widgets/DSearchField.qml",
+        "    normalBorderColor: Style.outlineVariant\n    focusedBorderColor: Style.focusRingWidth > 0 ? Style.focusRingColor : normalBorderColor",
+        "    normalBorderColor: Style.outlineVariant\n    focusedBorderColor: Style.secondary",
+    ),
+    (
+        "DCommon/Widgets/DSearchField.qml",
+        '    leftIconName: "search"\n    hidePlaceholderOnFocus: false',
+        '    leftIconName: "search"\n    leftIconColor: Style.secondary\n    leftIconFocusedColor: Style.secondary\n    hidePlaceholderOnFocus: false',
+    ),
+    (
+        "Modals/DLauncherV2/SectionHeader.qml",
+        "                size: Theme.iconSizeSmall\n                color: Theme.primary",
+        "                size: Theme.iconSizeSmall\n                color: Theme.secondary",
+    ),
+    (
+        "Modals/DLauncherV2/SectionHeader.qml",
+        "                    iconColor: Theme.primary",
+        "                    iconColor: Theme.secondary",
+    ),
+    (
+        "Modals/DLauncherV2/SectionHeader.qml",
+        "                font.weight: Theme.fontWeightMedium\n                color: Theme.primary",
+        "                font.weight: Theme.fontWeightMedium\n                color: Theme.onSurface",
+    ),
+    (
+        "Modals/DLauncherV2/SectionHeader.qml",
+        '                name: "arrow_drop_down"\n                size: Theme.iconSizeSmall\n                color: Theme.primary',
+        '                name: "arrow_drop_down"\n                size: Theme.iconSizeSmall\n                color: Theme.secondary',
+    ),
+    (
+        "Modals/DLauncherV2/SectionHeader.qml",
+        "            iconName: current.icon\n            tooltipText: current.label\n            buttonSize: LauncherMetrics.headerButtonSize\n            iconSize: Theme.iconSizeSmall",
+        "            iconName: current.icon\n            tooltipText: current.label\n            buttonSize: LauncherMetrics.headerButtonSize\n            iconSize: Theme.iconSizeSmall\n            iconColor: Theme.secondary",
+    ),
+    (
+        "Modals/DLauncherV2/SectionHeader.qml",
+        '            iconName: root.section?.collapsed ? "expand_more" : "expand_less"\n            Accessible.name: root.section?.collapsed ? I18n.tr("Expand") : I18n.tr("Collapse")\n            buttonSize: LauncherMetrics.headerButtonSize\n            iconSize: Theme.iconSizeSmall',
+        '            iconName: root.section?.collapsed ? "expand_more" : "expand_less"\n            Accessible.name: root.section?.collapsed ? I18n.tr("Expand") : I18n.tr("Collapse")\n            buttonSize: LauncherMetrics.headerButtonSize\n            iconSize: Theme.iconSizeSmall\n            iconColor: Theme.secondary',
+    ),
+    (
+        "Modals/DLauncherV2/Components/LauncherHighlight.qml",
+        "    color: ring ? Theme.primaryHoverLight : Style.selectedContainer",
+        "    color: ring ? Theme.withAlpha(Theme.secondary, 0.16) : Style.selectedContainer",
+    ),
+    (
+        "Modals/DLauncherV2/Components/LauncherHighlight.qml",
+        "    border.color: Theme.primary",
+        "    border.color: Theme.secondary",
+    ),
+    (
+        "Modals/DLauncherV2/Components/LauncherRow.qml",
+        "            color: (root.item?.type === \"dmenu\" && root.item?.data?.urgent) ? Theme.error : root.item?.data?.active ? Theme.primary : root.contentColor",
+        "            color: (root.item?.type === \"dmenu\" && root.item?.data?.urgent) ? Theme.error : root.item?.data?.active ? Theme.secondary : root.contentColor",
+    ),
+    (
+        "Modals/DLauncherV2/Components/LauncherRow.qml",
+        "            color: root.item?.data?.checked ? Theme.primary : root.contentColor",
+        "            color: root.item?.data?.checked ? Theme.secondary : root.contentColor",
+    ),
+    (
+        "Modals/DLauncherV2/Components/LauncherRow.qml",
+        "                    color: toggleButton.isAllowed ? Theme.primary : Theme.onSurfaceVariant",
+        "                    color: toggleButton.isAllowed ? Theme.secondary : Theme.onSurfaceVariant",
+    ),
+    (
+        "Modals/DLauncherV2/Components/LauncherTile.qml",
+        "        color: root.imageTile ? Theme.withAlpha(Theme.primary, Theme.stateLayerDrag) : Theme.primaryContainer",
+        "        color: root.imageTile ? Theme.withAlpha(Theme.secondary, Theme.stateLayerDrag) : Theme.primaryContainer",
+    ),
+    (
+        "Modals/DLauncherV2/Components/LauncherTile.qml",
+        "        border.color: Theme.primary",
+        "        border.color: Theme.secondary",
+    ),
+    (
+        "Modals/DLauncherV2/Components/LauncherTile.qml",
+        "            color: root.item?.data?.checked ? Theme.primary : root.contentColor",
+        "            color: root.item?.data?.checked ? Theme.secondary : root.contentColor",
+    ),
+    (
+        "Modals/DLauncherV2/Components/LauncherTile.qml",
+        "                        border.color: Theme.primary",
+        "                        border.color: Theme.secondary",
+    ),
+    (
+        "Modals/DLauncherV2/TileItem.qml",
+        '''                color: Theme.primary
+                visible: root.isSelected
+
+                DIcon {
+                    anchors.centerIn: parent
+                    name: "check"
+                    size: Theme.iconSizeSmall
+                    color: Theme.primaryText''',
+        '''                color: Theme.secondary
+                visible: root.isSelected
+
+                DIcon {
+                    anchors.centerIn: parent
+                    name: "check"
+                    size: Theme.iconSizeSmall
+                    color: Theme.primary''',
+    ),
+    (
+        "Modals/DLauncherV2/DLauncherV2ModalHost.qml",
+        '''        case "primary":
+            return Theme.primary;''',
+        '''        case "primary":
+            return Theme.secondary;''',
+    ),
+    (
+        "Modals/DLauncherV2/DLauncherV2ModalHost.qml",
+        "        default:\n            return Theme.primary;\n        }\n    }\n    readonly property int borderWidth",
+        "        default:\n            return Theme.secondary;\n        }\n    }\n    readonly property int borderWidth",
+    ),
+    (
+        "Modals/DLauncherV2/ClipboardLauncherPreview.qml",
+        '        name: "image"\n        size: Math.min(Theme.iconSize, Math.max(Theme.iconSizeSmall, root.height / 2))\n        color: Theme.primary',
+        '        name: "image"\n        size: Math.min(Theme.iconSize, Math.max(Theme.iconSizeSmall, root.height / 2))\n        color: Theme.secondary',
+    ),
 ]
 
 workspace_text_patches = [
