@@ -17,10 +17,43 @@ SETTINGS_PATCH="$REPO_DIR/config/settings-patch.json"
 SESSION_PATCH="$REPO_DIR/config/session-patch.json"
 WEZTERM_DIR="$CONFIG_HOME/wezterm"
 WEZTERM_LUA="$WEZTERM_DIR/wezterm.lua"
+WEZTERM_ROOT_LUA="$HOME/.wezterm.lua"
 WEZTERM_LUA_SRC="$REPO_DIR/config/wezterm/wezterm.lua"
 WEZTERM_SCHEME="$WEZTERM_DIR/colors/es-gilded-charcoal.toml"
 WEZTERM_SCHEME_SRC="$REPO_DIR/config/wezterm/es-gilded-charcoal.toml"
 HYPR_BINDS="$CONFIG_HOME/hypr/dms/binds-user.lua"
+PACKAGES=(hyprland dux-shell wezterm matugen python noto-fonts)
+
+install_packages() {
+  if ! command -v pacman >/dev/null 2>&1; then
+    echo "pacman not found; skipping package checks. Install Hyprland, DMS, WezTerm, matugen, and Python with your package manager."
+    return
+  fi
+
+  local missing=()
+  local pkg
+  for pkg in "${PACKAGES[@]}"; do
+    if ! pacman -Qq "$pkg" >/dev/null 2>&1; then
+      missing+=("$pkg")
+    fi
+  done
+
+  if [[ "${#missing[@]}" -eq 0 ]]; then
+    return
+  fi
+
+  echo "Installing missing packages: ${missing[*]}"
+  if [[ "${EUID}" -eq 0 ]]; then
+    pacman -S --needed --noconfirm "${missing[@]}"
+  elif command -v sudo >/dev/null 2>&1; then
+    sudo pacman -S --needed --noconfirm "${missing[@]}"
+  else
+    echo "sudo is required to install: ${missing[*]}" >&2
+    exit 1
+  fi
+}
+
+install_packages
 
 if ! command -v python3 >/dev/null 2>&1; then
   echo "python3 is required to apply the DMS settings." >&2
@@ -40,6 +73,9 @@ cp -a "$SESSION" "$SESSION.bak.$stamp"
 if [[ -f "$WEZTERM_LUA" ]]; then
   cp -a "$WEZTERM_LUA" "$WEZTERM_LUA.bak.$stamp"
 fi
+if [[ -f "$WEZTERM_ROOT_LUA" ]]; then
+  cp -a "$WEZTERM_ROOT_LUA" "$WEZTERM_ROOT_LUA.bak.$stamp"
+fi
 if [[ -f "$HYPR_BINDS" ]]; then
   cp -a "$HYPR_BINDS" "$HYPR_BINDS.bak.$stamp"
 fi
@@ -53,6 +89,7 @@ fi
 install -Dm644 "$THEME_SRC" "$THEME_DST"
 install -Dm644 "$WALLPAPER_SRC" "$WALLPAPER_DST"
 install -Dm644 "$WEZTERM_LUA_SRC" "$WEZTERM_LUA"
+install -Dm644 "$WEZTERM_LUA_SRC" "$WEZTERM_ROOT_LUA"
 install -Dm644 "$WEZTERM_SCHEME_SRC" "$WEZTERM_SCHEME"
 
 if [[ ! -f "$HYPR_BINDS" ]]; then
