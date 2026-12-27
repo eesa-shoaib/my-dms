@@ -1,0 +1,28 @@
+{
+  "topLevel": {
+    "currentThemeName": "custom",
+    "currentThemeCategory": "custom",
+    "matugenScheme": "scheme-neutral",
+    "matugenSpec": "2021",
+    "matugenContrast": 0.14,
+    "widgetColorMode": "default",
+    "widgetIconColor": "secondary",
+    "hyprlandLayoutGapsOverride": 0,
+    "hyprlandLayoutGapsOutOverride": 0,
+    "weatherEnabled": true,
+    "useAutoLocation": false
+  },
+  "bar": {
+    "spacing": 0,
+    "batteryColorMode": "theme"
+  },
+  "widgets": {
+    "workspaceSwitcher": {
+      "workspaceColorMode": "secondaryContainer",
+      "workspaceUnfocusedColorMode": "sc"
+    },
+    "battery": {
+      "batteryStyle": "icon"
+    }
+  }
+}
