@@ -308,6 +308,21 @@ patches = [
         "border.color: isSelected ? Style.primary : Style.withAlpha(Style.primary, 0)",
         "border.color: isSelected ? Style.secondary : Style.withAlpha(Style.secondary, 0)",
     ),
+    (
+        "Modules/BuiltinDesktopPlugins/DesktopClockWidget.qml",
+        "    accentColor: lockHost ? lockHost.contentColor(colorMode, customColor) : themeAccent",
+        "    accentColor: lockHost ? (colorMode === \"default\" ? Theme.secondary : lockHost.contentColor(colorMode, customColor)) : themeAccent",
+    ),
+    (
+        "DCommon/Widgets/DClockWidget.qml",
+        "    readonly property color minutesColor: twoTone ? (colorMode === \"primary\" ? twoToneColor : Style.primary) : accentColor",
+        "    readonly property color minutesColor: lockScreen ? accentColor : (twoTone ? (colorMode === \"primary\" ? twoToneColor : Style.primary) : accentColor)",
+    ),
+    (
+        "DCommon/Widgets/DClockWidget.qml",
+        "        return Style.isLightMode ? Hct.fromHct(primaryHct.hue, primaryHct.chroma, 65) : Style.accentOnPrimaryContainer;",
+        "        return accentColor;",
+    ),
 ]
 
 workspace_text_patches = [
