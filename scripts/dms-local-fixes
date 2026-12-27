@@ -119,6 +119,24 @@ patches = [
         "    property color iconColor: Theme.onSecondaryContainer",
         "    property color iconColor: Theme.secondary",
     ),
+    (
+        "Modules/DBar/Widgets/AudioVisualization.qml",
+        "    property color barColor: Theme.primary",
+        "    property color barColor: Theme.secondary",
+    ),
+    (
+        "Modules/DBar/Widgets/Media.qml",
+        '''        DIcon {
+            anchors.fill: parent
+            name: "music_note"
+            size: parent.width
+            color: Theme.primary''',
+        '''        DIcon {
+            anchors.fill: parent
+            name: "music_note"
+            size: parent.width
+            color: Theme.secondary''',
+    ),
 ]
 
 workspace_text_patches = [
