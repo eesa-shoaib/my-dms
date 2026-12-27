@@ -247,6 +247,10 @@ else
   echo "Greeter cache directory is not writable; skipped login-screen theme sync."
 fi
 
+if [[ -f "$REPO_DIR/scripts/setup-greeter-clock.py" ]]; then
+  python3 "$REPO_DIR/scripts/setup-greeter-clock.py" || true
+fi
+
 if [[ "$dms_was_active" -eq 1 ]]; then
   systemctl --user start dms.service
   sleep 2
