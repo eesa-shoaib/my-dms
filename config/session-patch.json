@@ -1,4 +1,5 @@
 {
   "weatherLocation": "Lahore, Pakistan",
-  "weatherCoordinates": "31.5204,74.3587"
+  "weatherCoordinates": "31.5204,74.3587",
+  "terminalOverride": "wezterm"
 }

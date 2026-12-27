@@ -2,8 +2,10 @@
 set -euo pipefail
 
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/dms"
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dms"
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+CONFIG_DIR="$CONFIG_HOME/dms"
+STATE_DIR="$STATE_HOME/dms"
 
 SETTINGS="$CONFIG_DIR/settings.json"
 SESSION="$STATE_DIR/session.json"
@@ -13,6 +15,12 @@ WALLPAPER_SRC="$REPO_DIR/assets/gilded-charcoal.png"
 WALLPAPER_DST="$HOME/Pictures/gilded-charcoal.png"
 SETTINGS_PATCH="$REPO_DIR/config/settings-patch.json"
 SESSION_PATCH="$REPO_DIR/config/session-patch.json"
+WEZTERM_DIR="$CONFIG_HOME/wezterm"
+WEZTERM_LUA="$WEZTERM_DIR/wezterm.lua"
+WEZTERM_LUA_SRC="$REPO_DIR/config/wezterm/wezterm.lua"
+WEZTERM_SCHEME="$WEZTERM_DIR/colors/es-gilded-charcoal.toml"
+WEZTERM_SCHEME_SRC="$REPO_DIR/config/wezterm/es-gilded-charcoal.toml"
+HYPR_BINDS="$CONFIG_HOME/hypr/dms/binds-user.lua"
 
 if ! command -v python3 >/dev/null 2>&1; then
   echo "python3 is required to apply the DMS settings." >&2
@@ -29,6 +37,12 @@ fi
 stamp="$(date +%Y%m%d-%H%M%S)"
 cp -a "$SETTINGS" "$SETTINGS.bak.$stamp"
 cp -a "$SESSION" "$SESSION.bak.$stamp"
+if [[ -f "$WEZTERM_LUA" ]]; then
+  cp -a "$WEZTERM_LUA" "$WEZTERM_LUA.bak.$stamp"
+fi
+if [[ -f "$HYPR_BINDS" ]]; then
+  cp -a "$HYPR_BINDS" "$HYPR_BINDS.bak.$stamp"
+fi
 
 dms_was_active=0
 if command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet dms.service 2>/dev/null; then
@@ -38,6 +52,33 @@ fi
 
 install -Dm644 "$THEME_SRC" "$THEME_DST"
 install -Dm644 "$WALLPAPER_SRC" "$WALLPAPER_DST"
+install -Dm644 "$WEZTERM_LUA_SRC" "$WEZTERM_LUA"
+install -Dm644 "$WEZTERM_SCHEME_SRC" "$WEZTERM_SCHEME"
+
+if [[ ! -f "$HYPR_BINDS" ]]; then
+  mkdir -p "$(dirname "$HYPR_BINDS")"
+  cat > "$HYPR_BINDS" <<'LUA'
+-- Your keybinds. dms setup never overwrites this file.
+-- Loaded after binds.lua: binding a stock key here replaces it, hl.unbind("SUPER + X") frees it.
+LUA
+fi
+
+HYPR_BINDS="$HYPR_BINDS" python3 - <<'PY'
+import os
+import re
+
+path = os.environ["HYPR_BINDS"]
+with open(path, encoding="utf-8") as handle:
+    lines = handle.read().splitlines()
+
+pattern = re.compile(r'hl\.(?:un)?bind\(\s*["\']SUPER \+ T["\']')
+lines = [line for line in lines if not pattern.search(line)]
+lines.append('hl.unbind("SUPER + T")')
+lines.append('hl.bind("SUPER + T", hl.dsp.exec_cmd("wezterm"))')
+
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write("\n".join(lines) + "\n")
+PY
 
 SETTINGS="$SETTINGS" SESSION="$SESSION" THEME_DST="$THEME_DST" WALLPAPER_DST="$WALLPAPER_DST" \
 SETTINGS_PATCH="$SETTINGS_PATCH" SESSION_PATCH="$SESSION_PATCH" python3 - <<'PY'
@@ -105,11 +146,17 @@ PY
 if [[ "$dms_was_active" -eq 1 ]]; then
   systemctl --user start dms.service
   sleep 1
-  echo "ES Gilded Charcoal applied. DMS was restarted."
+  echo "Customisation applied. DMS was restarted."
 else
-  echo "ES Gilded Charcoal applied. Start DMS to load the new theme."
+  echo "Customisation applied. Start DMS to load the new theme."
+fi
+
+if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+  hyprctl reload >/dev/null
 fi
 
 echo "Theme: $THEME_DST"
 echo "Wallpaper: $WALLPAPER_DST"
-echo "Backups: $SETTINGS.bak.$stamp and $SESSION.bak.$stamp"
+echo "WezTerm: $WEZTERM_LUA"
+echo "Terminal shortcut: SUPER + T -> wezterm"
+echo "Backups use suffix: .bak.$stamp"

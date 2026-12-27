@@ -1,0 +1,31 @@
+[colors]
+foreground = "#cdc3aa"
+background = "#0d0e0f"
+cursor_bg = "#e8a33d"
+cursor_border = "#e8a33d"
+cursor_fg = "#0d0e0f"
+selection_bg = "#282d31"
+selection_fg = "#cdc3aa"
+compose_cursor = "#e8a33d"
+split = "#454d54"
+scrollbar_thumb = "#343b41"
+ansi = [
+  "#0d0e0f",
+  "#c97352",
+  "#7eab6a",
+  "#e8a33d",
+  "#b58a55",
+  "#de7b2f",
+  "#f2c49b",
+  "#cdc3aa",
+]
+brights = [
+  "#454d54",
+  "#de7b2f",
+  "#7eab6a",
+  "#ded4b8",
+  "#b58a55",
+  "#c97352",
+  "#f2c49b",
+  "#dad1ba",
+]

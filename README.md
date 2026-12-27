@@ -1,8 +1,8 @@
-# ES Gilded Charcoal for DankMaterialShell
+# My DMS Customisation
 
-A dark theme for DankMaterialShell (DMS) on Hyprland. Coal `#0d0e0f` and charcoal `#121415` cover the base surfaces, with slate, ash, and `#282d31` used for cards and popups. Borders are graphite `#454d54`, text is warm chalk `#cdc3aa`, and gold `#e8a33d` is kept as the secondary accent for icons and selected items. Rust, saffron, and moss handle errors, info, and other highlights.
+A DankMaterialShell (DMS) setup for Hyprland built around the ES Gilded Charcoal theme. Coal `#0d0e0f` and charcoal `#121415` cover the base surfaces, with slate, ash, and `#282d31` for cards and popups. Borders are graphite `#454d54`, text is warm chalk `#cdc3aa`, and gold `#e8a33d` is used as the secondary accent on icons and selected items. Rust, saffron, and moss cover semantic highlights.
 
-The palette comes from the ES Gilded Charcoal Helix theme.
+The palette comes from the ES Gilded Charcoal Helix theme. The same colors are used by DMS, GTK, Zed, Discord, and WezTerm.
 
 ![Gilded Charcoal wallpaper](assets/gilded-charcoal.png)
 
@@ -10,37 +10,41 @@ The palette comes from the ES Gilded Charcoal Helix theme.
 
 - `config/es-gilded-charcoal.json`: the DMS custom theme
 - `config/settings-patch.json`: DMS settings and bar tweaks applied by the script
-- `config/session-patch.json`: wallpaper and weather values
+- `config/session-patch.json`: wallpaper, weather, and default terminal values
+- `config/wezterm/wezterm.lua`: WezTerm config using the theme
+- `config/wezterm/es-gilded-charcoal.toml`: WezTerm color scheme
 - `assets/gilded-charcoal.png`: wallpaper
-- `apply.sh`: installs the theme and patches DMS
+- `apply.sh`: installs the theme and patches DMS, WezTerm, and the Hyprland terminal shortcut
 
 ## Requirements
 
 Hyprland with DankMaterialShell installed. Start DMS once before running the script so it creates `~/.config/dms/settings.json` and `~/.local/state/dms/session.json`. The script also needs `python3`. If DMS runs as `dms.service`, the script uses `systemctl --user` to restart it after applying the changes.
 
-This was tested on CachyOS with Hyprland and DMS 2.2.
+WezTerm and its `Share Tech Mono` font should be installed for the terminal config. Hyprland Lua config with `dms.binds` and `dms.binds-user` is expected for the `SUPER + T` override.
+
+This was tested on CachyOS with Hyprland, DMS 2.2, and WezTerm.
 
 ## Install
 
 ```bash
-git clone https://github.com/eesa-shoaib/es-gilded-charcoal-dms.git ~/es-gilded-charcoal-dms
-cd ~/es-gilded-charcoal-dms
+git clone https://github.com/eesa-shoaib/my-dms-customisation.git ~/my-dms-customisation
+cd ~/my-dms-customisation
 ./apply.sh
 ```
 
-The script copies the theme to `~/.config/dms/themes/es-gilded-charcoal.json` and the wallpaper to `~/Pictures/gilded-charcoal.png`. It then updates `settings.json` and `session.json`:
+The script installs the theme and wallpaper, then updates the DMS and Hyprland files:
 
-- selects the custom theme
-- uses neutral text and gold icons on the bar
-- sets bar spacing and Hyprland inner/outer gaps to `0`
-- makes workspace pills match the bar surface, with the active workspace on the muted gold container
-- switches the battery to an icon with percentage and regular widget colors
-- sets the wallpaper path
-- sets the weather location to Lahore, Pakistan (`31.5204,74.3587`) and disables automatic location
+- theme copied to `~/.config/dms/themes/es-gilded-charcoal.json`
+- wallpaper copied to `~/Pictures/gilded-charcoal.png`
+- WezTerm config copied to `~/.config/wezterm/wezterm.lua`
+- WezTerm color scheme copied to `~/.config/wezterm/colors/es-gilded-charcoal.toml`
+- `settings.json` updated for the custom theme, bar text and icon colors, zero bar spacing and gaps, workspace pills, and the battery icon style
+- `session.json` updated with the wallpaper path, Lahore weather (`31.5204,74.3587`), and WezTerm as the default terminal
+- `~/.config/hypr/dms/binds-user.lua` updated so `SUPER + T` launches WezTerm in place of Alacritty
 
-Existing files get a timestamped backup next to them, for example `settings.json.bak.20261228-012500`. If `dms.service` is active, the script stops it before patching the session file and starts it again at the end.
+Existing files get a timestamped backup next to them, for example `settings.json.bak.20261228-012500`. If `dms.service` is active, the script stops it before patching the session file and starts it again at the end. Hyprland is reloaded when `hyprctl` is available.
 
-The script respects `XDG_CONFIG_HOME` and `XDG_STATE_HOME`.
+The script respects `XDG_CONFIG_HOME` and `XDG_STATE_HOME` for DMS, WezTerm, and Hyprland config paths.
 
 ## Manual option
 
@@ -54,10 +58,20 @@ cp assets/gilded-charcoal.png ~/Pictures/
 
 Then open **Settings → Theme & Colors**, choose **Custom**, and select `~/.config/dms/themes/es-gilded-charcoal.json`.
 
+For WezTerm alone:
+
+```bash
+mkdir -p ~/.config/wezterm/colors
+cp config/wezterm/wezterm.lua ~/.config/wezterm/
+cp config/wezterm/es-gilded-charcoal.toml ~/.config/wezterm/colors/
+```
+
 ## After install
 
 Change the weather city in **Settings → Weather → Location** if you are not in Lahore. The location is stored in the session file, not the theme file.
 
-To adjust colors, edit `~/.config/dms/themes/es-gilded-charcoal.json`. DMS reloads the custom theme when the file changes. The theme is single-mode, so the dark colors stay in place if DMS switches between light and dark.
+To adjust colors, edit `~/.config/dms/themes/es-gilded-charcoal.json`. DMS reloads the custom theme when the file changes. The WezTerm colors live in `~/.config/wezterm/colors/es-gilded-charcoal.toml`; WezTerm picks up config changes in new windows.
 
-To remove the theme, select another theme in DMS settings or restore the backup files created by the script.
+The theme is single-mode, so the dark colors stay in place if DMS switches between light and dark.
+
+To remove the changes, select another theme in DMS settings or restore the backup files created by the script.
