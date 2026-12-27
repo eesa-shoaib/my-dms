@@ -22,7 +22,9 @@ WEZTERM_LUA_SRC="$REPO_DIR/config/wezterm/wezterm.lua"
 WEZTERM_SCHEME="$WEZTERM_DIR/colors/es-gilded-charcoal.toml"
 WEZTERM_SCHEME_SRC="$REPO_DIR/config/wezterm/es-gilded-charcoal.toml"
 HYPR_BINDS="$CONFIG_HOME/hypr/dms/binds-user.lua"
-PACKAGES=(hyprland dux-shell wezterm matugen python noto-fonts)
+TMUX_CONF="$HOME/.tmux.conf"
+TMUX_CONF_SRC="$REPO_DIR/config/tmux.conf"
+PACKAGES=(hyprland dux-shell wezterm matugen python noto-fonts tmux helix)
 
 install_packages() {
   if ! command -v pacman >/dev/null 2>&1; then
@@ -79,6 +81,9 @@ fi
 if [[ -f "$HYPR_BINDS" ]]; then
   cp -a "$HYPR_BINDS" "$HYPR_BINDS.bak.$stamp"
 fi
+if [[ -f "$TMUX_CONF" ]]; then
+  cp -a "$TMUX_CONF" "$TMUX_CONF.bak.$stamp"
+fi
 
 dms_was_active=0
 if command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet dms.service 2>/dev/null; then
@@ -91,6 +96,7 @@ install -Dm644 "$WALLPAPER_SRC" "$WALLPAPER_DST"
 install -Dm644 "$WEZTERM_LUA_SRC" "$WEZTERM_LUA"
 install -Dm644 "$WEZTERM_LUA_SRC" "$WEZTERM_ROOT_LUA"
 install -Dm644 "$WEZTERM_SCHEME_SRC" "$WEZTERM_SCHEME"
+install -Dm644 "$TMUX_CONF_SRC" "$TMUX_CONF"
 
 if [[ ! -f "$HYPR_BINDS" ]]; then
   mkdir -p "$(dirname "$HYPR_BINDS")"
@@ -192,8 +198,13 @@ if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}
   hyprctl reload >/dev/null
 fi
 
+if command -v tmux >/dev/null 2>&1 && tmux info >/dev/null 2>&1; then
+  tmux source-file "$TMUX_CONF"
+fi
+
 echo "Theme: $THEME_DST"
 echo "Wallpaper: $WALLPAPER_DST"
 echo "WezTerm: $WEZTERM_LUA"
+echo "tmux: $TMUX_CONF"
 echo "Terminal shortcut: SUPER + T -> wezterm"
 echo "Backups use suffix: .bak.$stamp"
