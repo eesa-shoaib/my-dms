@@ -9,8 +9,8 @@ ES Gilded Charcoal setup for DankMaterialShell on Hyprland. Coal and charcoal su
 Run this after DMS has started once:
 
 ```bash
-git clone https://github.com/eesa-shoaib/my-dms-customisation.git ~/my-dms-customisation
-cd ~/my-dms-customisation
+git clone https://github.com/eesa-shoaib/my-dms.git ~/my-dms
+cd ~/my-dms
 ./apply.sh
 ```
 
