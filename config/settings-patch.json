@@ -18,7 +18,9 @@
         "albumArtAccent": false,
         "albumArtBackdrop": false
       }
-    }
+    },
+    "focusRingColor": "secondary",
+    "lockScreenScrimOpacity": 60
   },
   "bar": {
     "spacing": 0,

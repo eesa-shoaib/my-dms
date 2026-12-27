@@ -20,6 +20,7 @@ It applies:
 
 - DMS theme, wallpaper, bar and gap settings, Lahore weather
 - DMS local fixes: readable OSD and sliders, battery/CPU warning colors, active workspace underline, and media/battery icon fixes
+- Matching lock-screen and boot login/greeter theme with high-contrast text
 - WezTerm config and the `es-gilded-charcoal` theme
 - tmux config at `~/.tmux.conf`
 - `SUPER + T` bound to WezTerm in `~/.config/hypr/dms/binds-user.lua`

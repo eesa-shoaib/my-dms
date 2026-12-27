@@ -11,6 +11,9 @@ SETTINGS="$CONFIG_DIR/settings.json"
 SESSION="$STATE_DIR/session.json"
 THEME_SRC="$REPO_DIR/config/es-gilded-charcoal.json"
 THEME_DST="$CONFIG_DIR/themes/es-gilded-charcoal.json"
+GREETER_THEME_SRC="$REPO_DIR/config/es-gilded-charcoal-greeter.json"
+GREETER_THEME_DST="$CONFIG_DIR/themes/es-gilded-charcoal-greeter.json"
+GREETER_CACHE_DIR="/var/cache/dms-greeter"
 WALLPAPER_SRC="$REPO_DIR/assets/gilded-charcoal.png"
 WALLPAPER_DST="$HOME/Pictures/gilded-charcoal.png"
 SETTINGS_PATCH="$REPO_DIR/config/settings-patch.json"
@@ -88,6 +91,9 @@ fi
 if [[ -f "$TMUX_CONF" ]]; then
   cp -a "$TMUX_CONF" "$TMUX_CONF.bak.$stamp"
 fi
+if [[ -f "$GREETER_THEME_DST" ]]; then
+  cp -a "$GREETER_THEME_DST" "$GREETER_THEME_DST.bak.$stamp"
+fi
 if [[ -f "$LOCAL_FIXES_DST" ]]; then
   cp -a "$LOCAL_FIXES_DST" "$LOCAL_FIXES_DST.bak.$stamp"
 fi
@@ -106,6 +112,7 @@ install -Dm644 "$WALLPAPER_SRC" "$WALLPAPER_DST"
 install -Dm644 "$WEZTERM_LUA_SRC" "$WEZTERM_LUA"
 install -Dm644 "$WEZTERM_LUA_SRC" "$WEZTERM_ROOT_LUA"
 install -Dm644 "$WEZTERM_SCHEME_SRC" "$WEZTERM_SCHEME"
+install -Dm644 "$GREETER_THEME_SRC" "$GREETER_THEME_DST"
 install -Dm644 "$TMUX_CONF_SRC" "$TMUX_CONF"
 install -Dm755 "$LOCAL_FIXES_SRC" "$LOCAL_FIXES_DST"
 install -Dm644 "$DMS_DROPIN_SRC" "$DMS_DROPIN"
@@ -200,6 +207,45 @@ if isinstance(recent, list):
 
 save_json(session_path, session)
 PY
+
+if [[ -d "$GREETER_CACHE_DIR" && -w "$GREETER_CACHE_DIR" ]]; then
+  GREETER_CACHE_DIR="$GREETER_CACHE_DIR" SETTINGS="$SETTINGS" \
+  GREETER_THEME_DST="$GREETER_THEME_DST" STATE_DIR="$STATE_DIR" python3 - <<'PY'
+import json
+import os
+import shutil
+
+cache = os.environ["GREETER_CACHE_DIR"]
+with open(os.environ["SETTINGS"], encoding="utf-8") as handle:
+    settings = json.load(handle)
+settings["currentThemeName"] = "custom"
+settings["currentThemeCategory"] = "custom"
+settings["customThemeFile"] = os.environ["GREETER_THEME_DST"]
+
+settings_tmp = os.path.join(cache, "settings.json.tmp")
+with open(settings_tmp, "w", encoding="utf-8") as handle:
+    json.dump(settings, handle, indent=2)
+    handle.write("\n")
+os.chmod(settings_tmp, 0o644)
+settings_dst = os.path.join(cache, "settings.json")
+if os.path.islink(settings_dst) or os.path.exists(settings_dst):
+    os.remove(settings_dst)
+os.replace(settings_tmp, settings_dst)
+
+colors_src = os.path.join(os.environ["STATE_DIR"], "dms-colors.json")
+colors_dst = os.path.join(cache, "colors.json")
+if os.path.exists(colors_src):
+    colors_tmp = colors_dst + ".tmp"
+    shutil.copyfile(colors_src, colors_tmp)
+    os.chmod(colors_tmp, 0o644)
+    if os.path.islink(colors_dst) or os.path.exists(colors_dst):
+        os.remove(colors_dst)
+    os.replace(colors_tmp, colors_dst)
+PY
+  echo "Greeter login theme: $GREETER_THEME_DST"
+else
+  echo "Greeter cache directory is not writable; skipped login-screen theme sync."
+fi
 
 if [[ "$dms_was_active" -eq 1 ]]; then
   systemctl --user start dms.service

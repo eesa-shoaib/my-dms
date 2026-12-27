@@ -258,6 +258,56 @@ patches = [
         '        name: "image"\n        size: Math.min(Theme.iconSize, Math.max(Theme.iconSizeSmall, root.height / 2))\n        color: Theme.primary',
         '        name: "image"\n        size: Math.min(Theme.iconSize, Math.max(Theme.iconSizeSmall, root.height / 2))\n        color: Theme.secondary',
     ),
+    (
+        "Modules/Lock/Widgets/LockAuthWidget.qml",
+        "    readonly property color accentColor: Theme.primary",
+        "    readonly property color accentColor: Theme.secondary",
+    ),
+    (
+        "Modules/Lock/Widgets/LockAuthWidget.qml",
+        "                border.color: focusRingShown ? Theme.focusRingColor : Theme.outlineMedium",
+        "                border.color: focusRingShown ? root.accentColor : Theme.outlineMedium",
+    ),
+    (
+        "Modules/Lock/Widgets/LockAuthWidget.qml",
+        "                                    return passwordField.allSelected ? Theme.onPrimary : root.accentColor;",
+        "                                    return passwordField.allSelected ? Theme.primary : root.accentColor;",
+    ),
+    (
+        "Modules/Lock/Widgets/LockAuthWidget.qml",
+        "                        selectedTextColor: Theme.onPrimary",
+        "                        selectedTextColor: Theme.primary",
+    ),
+    (
+        "Modules/Lock/Widgets/LockAuthWidget.qml",
+        "                    color: root.contained ? Theme.outline : Theme.withAlpha(root.plainColor, Theme.pendingOpacity)",
+        "                    color: root.contained ? Theme.surfaceVariantText : Theme.withAlpha(root.plainColor, Theme.pendingOpacity)",
+    ),
+    (
+        "Modules/Lock/Widgets/LockAuthWidget.qml",
+        "            color: root.authFeedbackIsHint() ? Theme.outline : Theme.error",
+        "            color: root.authFeedbackIsHint() ? Theme.surfaceVariantText : Theme.error",
+    ),
+    (
+        "Modules/Lock/LockStatusRow.qml",
+        "        if (BatteryService.isCharging || BatteryService.isPluggedIn)\n            return Theme.primary;",
+        "        if (BatteryService.isCharging || BatteryService.isPluggedIn)\n            return Theme.secondary;",
+    ),
+    (
+        "Modules/Lock/Widgets/LockPowerWidget.qml",
+        "        iconColor: Theme.onSecondaryContainer",
+        "        iconColor: Theme.secondary",
+    ),
+    (
+        "Modules/Lock/LockScreenContent.qml",
+        '        case "primary":\n            return Theme.primary;',
+        '        case "primary":\n            return Theme.secondary;',
+    ),
+    (
+        "DCommon/Session/LockPowerMenu.qml",
+        "border.color: isSelected ? Style.primary : Style.withAlpha(Style.primary, 0)",
+        "border.color: isSelected ? Style.secondary : Style.withAlpha(Style.secondary, 0)",
+    ),
 ]
 
 workspace_text_patches = [
@@ -321,4 +371,11 @@ for shell_dir in shell_dirs:
     update_ro(
         os.path.join(shell_dir, "Modules/DBar/Widgets/WorkspaceSwitcher.qml"),
         patch_workspace_switcher,
+    )
+    update_ro(
+        os.path.join(shell_dir, "DCommon/Session/LockPowerMenu.qml"),
+        lambda text: text.replace(
+            "border.color: isSelected ? Style.primary : Style.withAlpha(Style.primary, 0)",
+            "border.color: isSelected ? Style.secondary : Style.withAlpha(Style.secondary, 0)",
+        ),
     )
