@@ -6,20 +6,29 @@
     "matugenSpec": "2021",
     "matugenContrast": 0.14,
     "widgetColorMode": "default",
-    "widgetIconColor": "secondary",
+    "widgetIconColor": "custom",
     "hyprlandLayoutGapsOverride": 0,
     "hyprlandLayoutGapsOutOverride": 0,
     "weatherEnabled": true,
-    "useAutoLocation": false
+    "useAutoLocation": false,
+    "widgetIconCustomColor": "#7eab6a",
+    "widgetActiveColor": "secondary",
+    "dashOptions": {
+      "media": {
+        "albumArtAccent": false,
+        "albumArtBackdrop": false
+      }
+    }
   },
   "bar": {
     "spacing": 0,
-    "batteryColorMode": "theme"
+    "batteryColorMode": "lowcharging"
   },
   "widgets": {
     "workspaceSwitcher": {
       "workspaceColorMode": "secondaryContainer",
-      "workspaceUnfocusedColorMode": "sc"
+      "workspaceUnfocusedColorMode": "sc",
+      "workspaceFocusedBorderEnabled": false
     },
     "battery": {
       "batteryStyle": "icon"

@@ -24,6 +24,10 @@ WEZTERM_SCHEME_SRC="$REPO_DIR/config/wezterm/es-gilded-charcoal.toml"
 HYPR_BINDS="$CONFIG_HOME/hypr/dms/binds-user.lua"
 TMUX_CONF="$HOME/.tmux.conf"
 TMUX_CONF_SRC="$REPO_DIR/config/tmux.conf"
+LOCAL_FIXES_SRC="$REPO_DIR/scripts/dms-local-fixes"
+LOCAL_FIXES_DST="$HOME/.local/bin/dms-local-fixes"
+DMS_DROPIN_SRC="$REPO_DIR/config/systemd/dms.service.d/10-local-fixes.conf"
+DMS_DROPIN="$CONFIG_HOME/systemd/user/dms.service.d/10-local-fixes.conf"
 PACKAGES=(hyprland dux-shell wezterm matugen python noto-fonts tmux helix)
 
 install_packages() {
@@ -84,6 +88,12 @@ fi
 if [[ -f "$TMUX_CONF" ]]; then
   cp -a "$TMUX_CONF" "$TMUX_CONF.bak.$stamp"
 fi
+if [[ -f "$LOCAL_FIXES_DST" ]]; then
+  cp -a "$LOCAL_FIXES_DST" "$LOCAL_FIXES_DST.bak.$stamp"
+fi
+if [[ -f "$DMS_DROPIN" ]]; then
+  cp -a "$DMS_DROPIN" "$DMS_DROPIN.bak.$stamp"
+fi
 
 dms_was_active=0
 if command -v systemctl >/dev/null 2>&1 && systemctl --user is-active --quiet dms.service 2>/dev/null; then
@@ -97,6 +107,11 @@ install -Dm644 "$WEZTERM_LUA_SRC" "$WEZTERM_LUA"
 install -Dm644 "$WEZTERM_LUA_SRC" "$WEZTERM_ROOT_LUA"
 install -Dm644 "$WEZTERM_SCHEME_SRC" "$WEZTERM_SCHEME"
 install -Dm644 "$TMUX_CONF_SRC" "$TMUX_CONF"
+install -Dm755 "$LOCAL_FIXES_SRC" "$LOCAL_FIXES_DST"
+install -Dm644 "$DMS_DROPIN_SRC" "$DMS_DROPIN"
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user daemon-reload >/dev/null 2>&1 || true
+fi
 
 if [[ ! -f "$HYPR_BINDS" ]]; then
   mkdir -p "$(dirname "$HYPR_BINDS")"
@@ -188,6 +203,9 @@ PY
 
 if [[ "$dms_was_active" -eq 1 ]]; then
   systemctl --user start dms.service
+  sleep 2
+  "$LOCAL_FIXES_DST" || true
+  systemctl --user restart dms.service
   sleep 1
   echo "Customisation applied. DMS was restarted."
 else
@@ -206,5 +224,6 @@ echo "Theme: $THEME_DST"
 echo "Wallpaper: $WALLPAPER_DST"
 echo "WezTerm: $WEZTERM_LUA"
 echo "tmux: $TMUX_CONF"
+echo "DMS local fixes: $LOCAL_FIXES_DST"
 echo "Terminal shortcut: SUPER + T -> wezterm"
 echo "Backups use suffix: .bak.$stamp"

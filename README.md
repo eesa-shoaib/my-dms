@@ -1,6 +1,6 @@
 # My DMS Customisation
 
-ES Gilded Charcoal setup for DankMaterialShell on Hyprland. Coal and charcoal surfaces, chalk text, graphite borders, and gold accents, plus a matching WezTerm theme, tmux config, wallpaper, and zero window gaps.
+ES Gilded Charcoal setup for DankMaterialShell on Hyprland. Coal and charcoal surfaces, off-white text, moss and gold icons/accents, gold-underlined active workspace, semantic warning colors, plus a matching WezTerm theme, tmux config, wallpaper, and zero window gaps.
 
 ![Gilded Charcoal wallpaper](assets/gilded-charcoal.png)
 
@@ -19,6 +19,7 @@ On CachyOS/Arch the script installs missing packages first: `hyprland`, `dux-she
 It applies:
 
 - DMS theme, wallpaper, bar and gap settings, Lahore weather
+- DMS local fixes: readable OSD and sliders, battery/CPU warning colors, active workspace underline, and media/battery icon fixes
 - WezTerm config and the `es-gilded-charcoal` theme
 - tmux config at `~/.tmux.conf`
 - `SUPER + T` bound to WezTerm in `~/.config/hypr/dms/binds-user.lua`
