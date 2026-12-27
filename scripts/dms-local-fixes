@@ -320,8 +320,24 @@ patches = [
     ),
     (
         "DCommon/Widgets/DClockWidget.qml",
-        "        return Style.isLightMode ? Hct.fromHct(primaryHct.hue, primaryHct.chroma, 65) : Style.accentOnPrimaryContainer;",
-        "        return accentColor;",
+        '''    readonly property color overlapFaceColor: {
+        if (!themedOverlap)
+            return accentColor;
+        return Style.isLightMode ? Hct.fromHct(primaryHct.hue, primaryHct.chroma, 65) : Style.accentOnPrimaryContainer;
+    }''',
+        '''    readonly property color overlapFaceColor: {
+        return accentColor;
+    }''',
+    ),
+    (
+        "DCommon/Widgets/DClockWidget.qml",
+        '        switch (cfg.style ?? "analog") {',
+        '        switch (cfg.style ?? (lockScreen ? "overlap" : "analog")) {',
+    ),
+    (
+        "DCommon/Widgets/DClockWidget.qml",
+        "        if (themedOverlap)\n            return Style.isLightMode ? Hct.fromHct(primaryHct.hue, primaryHct.chroma, 30) : Style.primaryContainer;",
+        "        if (themedOverlap)\n            return Style.accentOnPrimaryContainer;",
     ),
 ]
 
