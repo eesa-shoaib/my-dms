@@ -346,8 +346,8 @@ patches = [
 
 workspace_text_patches = [
     (
-        "readonly property color activeInk: inkFromMode(activeColorMode, activeColor, Theme.onPrimary)",
         "readonly property color activeInk: Theme.secondary",
+        "readonly property color activeInk: inkFromMode(activeColorMode, activeColor, Theme.onPrimary)",
     ),
 ]
 
@@ -384,9 +384,6 @@ def patch_workspace_switcher(text):
         text,
     )
     text = underline_re.sub("", text)
-    anchor = "                Loader {\n                    id: appIconsLoader"
-    if anchor in text:
-        text = text.replace(anchor, underline_block + anchor, 1)
     return text
 
 
