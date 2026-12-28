@@ -1,10 +1,10 @@
 {
   "name": "ES Gilded Charcoal",
-  "primary": "#0d0b08",
+  "primary": "#090a0b",
   "primaryText": "#e8a33d",
   "primaryContainer": "#282d31",
   "secondary": "#e8a33d",
-  "secondaryContainer": "#0d0b08",
+  "secondaryContainer": "#090a0b",
   "surfaceTint": "#282d31",
   "surface": "#0d0e0f",
   "surfaceText": "#f2efe8",
@@ -32,7 +32,7 @@
     "purple": "#b58a55",
     "pink": "#f2c49b"
   },
-  "selectedContainer": "#0d0b08",
+  "selectedContainer": "#090a0b",
   "onSecondaryContainer": "#f2efe8",
   "onSelectedContainer": "#f2efe8",
   "tertiary": "#f2efe8",
