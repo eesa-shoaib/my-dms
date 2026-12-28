@@ -610,6 +610,86 @@ extra_patches = [
         "                                color: row.connected && tab.current ? Style.primary : tab.contentColor",
         "                                color: row.connected && tab.current ? Style.secondary : tab.contentColor",
     ),
+    (
+        "DCommon/Widgets/DNavigationBar.qml",
+        '                        color: destination.selected ? Style.selectedContainer : "transparent"',
+        '                        color: "transparent"',
+    ),
+    (
+        "DCommon/Widgets/DNavigationBar.qml",
+        "                        color: destination.selected ? Style.onSelectedContainer : Style.onSurfaceVariant",
+        "                        color: destination.selected ? Style.secondary : Style.onSurfaceVariant",
+    ),
+    (
+        "DCommon/Widgets/DNavigationBar.qml",
+        "                            color: Style.onSelectedContainer\n                            visible: editButton.revealed",
+        "                            color: Style.secondary\n                            visible: editButton.revealed",
+    ),
+    (
+        "Modules/DDash/Media/MediaTransport.qml",
+        "        containerColor: MediaAccentService.accentContainer\n        contentColor: MediaAccentService.onAccentContainer",
+        "        containerColor: Theme.success\n        contentColor: Theme.primary",
+    ),
+    (
+        "Modules/DDash/Media/MediaTransport.qml",
+        "        containerColor: MediaAccentService.accentSecondaryContainer\n        contentColor: MediaAccentService.onAccentSecondaryContainer",
+        "        containerColor: Theme.secondary\n        contentColor: Theme.primary",
+    ),
+    (
+        "Modules/DDash/Media/MaterialTransport.qml",
+        '            variant: "filled"\n            round: false\n            containerColor: MediaAccentService.accentContainer\n            contentColor: MediaAccentService.onAccentContainer',
+        '            variant: "filled"\n            round: false\n            containerColor: Theme.secondary\n            contentColor: Theme.primary',
+    ),
+    (
+        "Modules/DDash/Media/MaterialTransport.qml",
+        '        DashTransportButton {\n            id: previousButton\n            player: root.player\n            mediaAction: "previous"\n            size: root.compact ? "s" : "m"\n        }',
+        '        DashTransportButton {\n            id: previousButton\n            player: root.player\n            mediaAction: "previous"\n            size: root.compact ? "s" : "m"\n            variant: "tonal"\n            containerColor: Theme.success\n            contentColor: Theme.primary\n        }',
+    ),
+    (
+        "Modules/DDash/Media/MaterialTransport.qml",
+        '        DashTransportButton {\n            id: nextButton\n            player: root.player\n            mediaAction: "next"\n            size: root.compact ? "s" : "m"\n        }',
+        '        DashTransportButton {\n            id: nextButton\n            player: root.player\n            mediaAction: "next"\n            size: root.compact ? "s" : "m"\n            variant: "tonal"\n            containerColor: Theme.success\n            contentColor: Theme.primary\n        }',
+    ),
+    (
+        "Modules/DBar/Widgets/Media.qml",
+        '            variant: "filled"\n            round: false\n        }\n    }',
+        '            variant: "filled"\n            round: false\n            containerColor: Theme.secondary\n            contentColor: Theme.primary\n        }\n    }',
+    ),
+    (
+        "Modules/DBar/Widgets/Media.qml",
+        "        visible: root.playerAvailable\n        iconColor: root.contentColor",
+        "        visible: root.playerAvailable\n        iconColor: enabled ? Theme.success : Theme.surfaceVariantText",
+    ),
+    (
+        "Modules/DBar/Widgets/Media.qml",
+        "        color: Theme.primary\n\n        DIcon {\n            anchors.centerIn: parent\n            name: \"play_arrow\"\n            size: 14 * root.contentScale\n            color: Theme.onPrimary",
+        "        color: Theme.secondary\n\n        DIcon {\n            anchors.centerIn: parent\n            name: \"play_arrow\"\n            size: 14 * root.contentScale\n            color: Theme.primary",
+    ),
+    (
+        "Modules/ControlCenter/CcMetrics.qml",
+        "    readonly property color bareActiveIcon: Theme.primary",
+        "    readonly property color bareActiveIcon: Theme.secondary",
+    ),
+    (
+        "DCommon/Widgets/DIconButton.qml",
+        '    backgroundColor: !enabled && filled ? Style.onSurface_10 : (filled ? containerColor : "transparent")',
+        '    backgroundColor: !enabled && filled ? Style.surfaceContainerHighest : (filled ? containerColor : "transparent")',
+    ),
+    (
+        "DCommon/Widgets/DActionButton.qml",
+        "    color: enabled || backgroundColor.a === 0 ? backgroundColor : Style.onSurface_10",
+        "    color: enabled || backgroundColor.a === 0 ? backgroundColor : Style.surfaceContainerHighest",
+    ),
+    (
+        "DCommon/Widgets/DActionButton.qml",
+        "        color: root.enabled ? root.iconColor : Style.onSurface_38",
+        "        color: root.enabled ? root.iconColor : Style.surfaceVariantText",
+    ),
+    (
+        "DCommon/Settings/SettingsSectionLabel.qml",
+        "        color: Style.primary\n        wrapMode: Text.WordWrap",
+        "        color: Style.surfaceVariantText\n        wrapMode: Text.WordWrap",
+    ),
 ]
 
 regex_files = [
@@ -620,6 +700,8 @@ regex_files = [
     ("Modules/DDash/Weather/WeatherForecastCard.qml", r"Theme\.primary\b", "Theme.secondary"),
     ("Modules/DDash/WallpaperCarousel.qml", r"Theme\.primary\b", "Theme.secondary"),
     ("Modules/DDash/Wellbeing/WeeklyChart.qml", r"Theme\.primary\b", "Theme.secondary"),
+    ("Modules/ControlCenter/Details/NetworkDetail.qml", r"Theme\.primary\b", "Theme.secondary"),
+    ("Modules/Network/WifiQRCodeDialog.qml", r"Theme\.primary\b", "Theme.secondary"),
 ]
 
 
