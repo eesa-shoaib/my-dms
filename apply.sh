@@ -251,6 +251,19 @@ if [[ -f "$REPO_DIR/scripts/setup-greeter-clock.py" ]]; then
   python3 "$REPO_DIR/scripts/setup-greeter-clock.py" || true
 fi
 
+DMS_SHELL_CACHE="${XDG_DATA_HOME:-$HOME/.local/share}/dms-shell"
+DMS_SHELL_RUNTIME_ROOT="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/dms-shell"
+if [[ -d "$DMS_SHELL_RUNTIME_ROOT" ]]; then
+  latest_shell=$(ls -dt "$DMS_SHELL_RUNTIME_ROOT"/* 2>/dev/null | head -n 1 || true)
+  if [[ -n "$latest_shell" && -f "$latest_shell/shell.qml" ]]; then
+    rm -rf "$DMS_SHELL_CACHE"
+    cp -a "$latest_shell" "$DMS_SHELL_CACHE"
+  fi
+fi
+if [[ -f "$DMS_SHELL_CACHE/shell.qml" ]]; then
+  "$LOCAL_FIXES_DST" || true
+fi
+
 if [[ "$dms_was_active" -eq 1 ]]; then
   systemctl --user start dms.service
   sleep 2

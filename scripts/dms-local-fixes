@@ -8,6 +8,9 @@ import sys
 
 runtime = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
 shell_dirs = glob.glob(os.path.join(runtime, "dms-shell", "*"))
+persistent_shell = os.environ.get("DMS_SHELL_DIR") or os.path.expanduser("~/.local/share/dms-shell")
+if os.path.isfile(os.path.join(persistent_shell, "shell.qml")) and persistent_shell not in shell_dirs:
+    shell_dirs.append(persistent_shell)
 
 
 def update_ro(path, transform):
