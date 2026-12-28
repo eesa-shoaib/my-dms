@@ -392,7 +392,192 @@ def patch_workspace_switcher(text):
     return text
 
 
+extra_patches = [
+    (
+        "DCommon/Widgets/DTone.qml",
+        "    readonly property color accentColor: tinted ? contentColor : Style.primary",
+        "    readonly property color accentColor: tinted ? contentColor : Style.secondary",
+    ),
+    (
+        "DCommon/Widgets/DTone.qml",
+        '            value: root.tinted ? root.containerColor : Style.onPrimary',
+        '            value: root.tinted ? root.containerColor : Style.primary',
+    ),
+    (
+        "Modules/DDash/Overview/MediaOverviewCard.qml",
+        "    readonly property color accent: MediaAccentService.accent",
+        "    readonly property color accent: MediaAccentService.artAccent ? MediaAccentService.accent : Theme.secondary",
+    ),
+    (
+        "Modules/DDash/Weather/WeatherHero.qml",
+        '''        color: Theme.primary
+
+        DIcon {
+            anchors.centerIn: parent
+            name: WeatherService.getWeatherIcon(root.weather.wCode, root.weather.isDay)
+            size: parent.width / 2
+            color: Theme.onPrimary''',
+        '''        color: Theme.secondary
+
+        DIcon {
+            anchors.centerIn: parent
+            name: WeatherService.getWeatherIcon(root.weather.wCode, root.weather.isDay)
+            size: parent.width / 2
+            color: Theme.primary''',
+    ),
+    (
+        "Modules/DDash/WallpaperTab.qml",
+        "                        iconColor: root.useLibrary && WallpaperLibraryService.filtering ? Theme.primary : Theme.onSurfaceVariant",
+        "                        iconColor: root.useLibrary && WallpaperLibraryService.filtering ? Theme.secondary : Theme.onSurfaceVariant",
+    ),
+    (
+        "Modules/DBar/Popouts/BatteryHero.qml",
+        '    readonly property color accent: BatteryService.colorFor("primary", root.level, root.charging, Theme.surfaceText, root.source.pluggedIn ?? false)',
+        '    readonly property color accent: BatteryService.colorFor("lowcharging", root.level, root.charging, Theme.secondary, root.source.pluggedIn ?? false, Theme.secondary)',
+    ),
+    (
+        "Modules/DBar/Popouts/BatteryHero.qml",
+        "                trackColor: Theme.secondaryContainer",
+        "                trackColor: Theme.surfaceContainerHighest",
+    ),
+    (
+        "Modules/DBar/Popouts/BatteryDeviceList.qml",
+        '        return BatteryService.colorFor("primary", device.percentage, device.charging, Theme.surfaceText);',
+        '        return BatteryService.colorFor("lowcharging", device.percentage, device.charging, Theme.secondary, device.pluggedIn ?? false, Theme.secondary);',
+    ),
+    (
+        "Modules/DBar/Popouts/BatteryStats.qml",
+        "                color: tile.modelData.bad ? Theme.error : Theme.primary",
+        "                color: tile.modelData.bad ? Theme.error : Theme.secondary",
+    ),
+    (
+        "Modules/DBar/Popouts/BatteryPopoutContent.qml",
+        "                                    color: Theme.primary",
+        "                                    color: Theme.secondary",
+    ),
+    (
+        "Modules/DBar/Popouts/BatteryHistoryChart.qml",
+        "            return Theme.primary;",
+        "            return Theme.secondary;",
+    ),
+    (
+        "Modules/DBar/Popouts/BatteryPowerProfile.qml",
+        "                            color: Theme.primary",
+        "                            color: Theme.secondary",
+    ),
+    (
+        "Modules/ControlCenter/Details/ScreenshotDetail.qml",
+        "            iconColor: root.keepOpen ? Theme.primary : Theme.surfaceText",
+        "            iconColor: root.keepOpen ? Theme.secondary : Theme.surfaceText",
+    ),
+    (
+        "Modules/ControlCenter/Details/ScreenshotDetail.qml",
+        '            backgroundColor: root.keepOpen ? Theme.primarySelected : "transparent"',
+        '            backgroundColor: root.keepOpen ? Theme.secondaryContainer : "transparent"',
+    ),
+    (
+        "Modules/Markup/MarkupOverlay.qml",
+        "                    color: Theme.primary\n                    border.color: Theme.onPrimary",
+        "                    color: Theme.secondary\n                    border.color: Theme.primary",
+    ),
+    (
+        "Modules/Markup/MarkupOverlay.qml",
+        "                border.color: regionDragArea.pressed || regionDragArea.containsMouse ? Theme.primary : Theme.outlineVariant",
+        "                border.color: regionDragArea.pressed || regionDragArea.containsMouse ? Theme.secondary : Theme.outlineVariant",
+    ),
+    (
+        "Modules/Markup/MarkupOverlay.qml",
+        "                        iconColor: Theme.primary",
+        "                        iconColor: Theme.secondary",
+    ),
+    (
+        "Modules/Markup/MarkupToolbar.qml",
+        "    readonly property var swatches: [Theme.primary, Theme.error, Theme.warning, Theme.info, Theme.secondary, Theme.surfaceContainerHighest, Theme.surfaceText, Theme.surface]",
+        "    readonly property var swatches: [Theme.success, Theme.error, Theme.warning, Theme.info, Theme.secondary, Theme.surfaceContainerHighest, Theme.surfaceText, Theme.surface]",
+    ),
+    (
+        "Modules/Markup/MarkupToolbar.qml",
+        "                ringColor: swatch.selected ? Theme.primary : Theme.outline",
+        "                ringColor: swatch.selected ? Theme.secondary : Theme.outline",
+    ),
+    (
+        "Modules/Markup/AnnotationLayer.qml",
+        "        border.color: Theme.primary",
+        "        border.color: Theme.secondary",
+    ),
+    (
+        "Modules/Markup/AnnotationLayer.qml",
+        "                color: Theme.primary\n                border.color: Theme.onPrimary",
+        "                color: Theme.secondary\n                border.color: Theme.primary",
+    ),
+    (
+        "Modules/Markup/CropOverlay.qml",
+        "        border.color: Theme.primary",
+        "        border.color: Theme.secondary",
+    ),
+    (
+        "Modules/Toast.qml",
+        "                                default:\n                                    return Theme.primary;",
+        "                                default:\n                                    return Theme.secondary;",
+    ),
+    (
+        "Modules/Notifications/NotificationCard.qml",
+        "        color: Theme.primary\n        opacity: root.contentOpacity\n        visible: root.notificationData?.urgency === NotificationUrgency.Critical",
+        "        color: Theme.error\n        opacity: root.contentOpacity\n        visible: root.notificationData?.urgency === NotificationUrgency.Critical",
+    ),
+    (
+        "Modules/Notifications/NotificationCard.qml",
+        '            colorOverride: root.dmsIcon ? Theme.primary : "transparent"',
+        '            colorOverride: root.dmsIcon ? Theme.secondary : "transparent"',
+    ),
+    (
+        "Modules/Notifications/NotificationCard.qml",
+        "                    linkColor: Theme.primary",
+        "                    linkColor: Theme.secondary",
+    ),
+    (
+        "Modules/Notifications/Center/NotificationCard.qml",
+        "                    font.weight: Theme.fontWeightMedium\n                    color: Theme.primary",
+        "                    font.weight: Theme.fontWeightMedium\n                    color: Theme.secondary",
+    ),
+    (
+        "Modules/Notifications/Center/NotificationKeyboardHints.qml",
+        "        border.color: Theme.primary",
+        "        border.color: Theme.secondary",
+    ),
+    (
+        "Modules/Notifications/Popup/NotificationPopup.qml",
+        "Theme.withAlpha(Theme.primary, Theme.stateLayerPressed)",
+        "Theme.withAlpha(Theme.error, Theme.stateLayerPressed)",
+    ),
+]
+
+regex_files = [
+    ("Modules/DDash/Overview/CalendarOverviewCard.qml", r"Theme\.primary\b", "Theme.secondary"),
+    ("Modules/DDash/Overview/CalendarEventDetail.qml", r"Theme\.primary\b", "Theme.secondary"),
+    ("Modules/DDash/DashSheetHandle.qml", r"Theme\.primary\b", "Theme.secondary"),
+    ("Modules/DDash/Weather/WeatherForecastChart.qml", r"Theme\.primary\b", "Theme.secondary"),
+    ("Modules/DDash/Weather/WeatherForecastCard.qml", r"Theme\.primary\b", "Theme.secondary"),
+    ("Modules/DDash/WallpaperCarousel.qml", r"Theme\.primary\b", "Theme.secondary"),
+    ("Modules/DDash/Wellbeing/WeeklyChart.qml", r"Theme\.primary\b", "Theme.secondary"),
+]
+
+
 for shell_dir in shell_dirs:
+    for rel_path, old, new in extra_patches:
+        update_ro(
+            os.path.join(shell_dir, rel_path),
+            lambda text, old=old, new=new: text.replace(old, new),
+        )
+    for rel_path, pattern, replacement in regex_files:
+        update_ro(
+            os.path.join(shell_dir, rel_path),
+            lambda text, pattern=pattern, replacement=replacement: re.sub(pattern, replacement, text),
+        )
+    update_ro(
+        os.path.join(shell_dir, "Modules/Notifications/Popup/NotificationPopup.qml"),
+        lambda text: re.sub(r"Theme\.primary\b", "Theme.secondary", text),
+    )
     for rel_path, old, new in patches:
         path = os.path.join(shell_dir, rel_path)
 
