@@ -690,6 +690,21 @@ extra_patches = [
         "        color: Style.primary\n        wrapMode: Text.WordWrap",
         "        color: Style.surfaceVariantText\n        wrapMode: Text.WordWrap",
     ),
+    (
+        "Modules/DBar/Popouts/BatteryPowerProfile.qml",
+        "            selectedColor: Theme.primary\n            selectedContentColor: Theme.onPrimary",
+        "            selectedColor: Theme.secondary\n            selectedContentColor: Theme.primary",
+    ),
+    (
+        "Modules/DBar/Popouts/BatteryPowerProfile.qml",
+        "                    readonly property color iconColor: selected ? Theme.onPrimary : Theme.onSurfaceVariant",
+        "                    readonly property color iconColor: selected ? Theme.primary : Theme.onSurfaceVariant",
+    ),
+    (
+        "Modules/DBar/Popouts/BatteryPowerProfile.qml",
+        "                        color: cell.selected ? Theme.primary : Theme.onSurfaceVariant",
+        "                        color: cell.selected ? Theme.secondary : Theme.onSurfaceVariant",
+    ),
 ]
 
 regex_files = [
