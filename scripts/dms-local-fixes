@@ -462,8 +462,8 @@ extra_patches = [
     ),
     (
         "Modules/DBar/Popouts/BatteryPowerProfile.qml",
-        "                            color: Theme.primary",
         "                            color: Theme.secondary",
+        "                            color: Theme.primary",
     ),
     (
         "Modules/ControlCenter/Details/ScreenshotDetail.qml",
@@ -692,13 +692,13 @@ extra_patches = [
     ),
     (
         "Modules/DBar/Popouts/BatteryPowerProfile.qml",
-        "            selectedColor: Theme.primary\n            selectedContentColor: Theme.onPrimary",
         "            selectedColor: Theme.secondary\n            selectedContentColor: Theme.primary",
+        "            selectedColor: Theme.primary\n            selectedContentColor: Theme.secondary",
     ),
     (
         "Modules/DBar/Popouts/BatteryPowerProfile.qml",
-        "                    readonly property color iconColor: selected ? Theme.onPrimary : Theme.onSurfaceVariant",
         "                    readonly property color iconColor: selected ? Theme.primary : Theme.onSurfaceVariant",
+        "                    readonly property color iconColor: selected ? Theme.secondary : Theme.onSurfaceVariant",
     ),
     (
         "Modules/DBar/Popouts/BatteryPowerProfile.qml",
