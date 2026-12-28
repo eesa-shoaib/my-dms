@@ -705,6 +705,41 @@ extra_patches = [
         "                        color: cell.selected ? Theme.primary : Theme.onSurfaceVariant",
         "                        color: cell.selected ? Theme.secondary : Theme.onSurfaceVariant",
     ),
+    (
+        "Modules/OSD/IconOSD.qml",
+        "    property color iconColor: Theme.primary",
+        "    property color iconColor: Theme.secondary",
+    ),
+    (
+        "Modules/OSD/AirplaneModeOSD.qml",
+        "    iconColor: airplaneMode ? Theme.primary : Theme.outline",
+        "    iconColor: airplaneMode ? Theme.secondary : Theme.surfaceVariantText",
+    ),
+    (
+        "Modules/OSD/IdleInhibitorOSD.qml",
+        "    iconColor: SessionService.idleInhibited ? Theme.primary : Theme.outline",
+        "    iconColor: SessionService.idleInhibited ? Theme.secondary : Theme.surfaceVariantText",
+    ),
+    (
+        "Modules/OSD/DoNotDisturbOSD.qml",
+        "    iconColor: dndActive ? Theme.primary : Theme.outline",
+        "    iconColor: dndActive ? Theme.secondary : Theme.surfaceVariantText",
+    ),
+    (
+        "Modules/OSD/NumLockOSD.qml",
+        "    iconColor: currentNumLockState ? Theme.primary : Theme.outline",
+        "    iconColor: currentNumLockState ? Theme.secondary : Theme.surfaceVariantText",
+    ),
+    (
+        "Modules/OSD/TouchpadOSD.qml",
+        "    iconColor: NiriService.touchpadEnabled ? Theme.primary : Theme.outline",
+        "    iconColor: NiriService.touchpadEnabled ? Theme.secondary : Theme.surfaceVariantText",
+    ),
+    (
+        "Modules/OSD/OsdLevelRow.qml",
+        "    property color fillColor: Theme.primary",
+        "    property color fillColor: Theme.secondary",
+    ),
 ]
 
 regex_files = [
