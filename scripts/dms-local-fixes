@@ -123,6 +123,11 @@ patches = [
         "    property color iconColor: Theme.secondary",
     ),
     (
+        "Modules/OSD/MicVolumeOSD.qml",
+        "    iconColor: muted ? Theme.onErrorContainer : Theme.onPrimary\n    fillColor: muted ? Theme.error : Theme.primary",
+        "    iconColor: muted ? Theme.onErrorContainer : Theme.secondary\n    fillColor: muted ? Theme.error : Theme.secondary",
+    ),
+    (
         "Modules/DBar/Widgets/AudioVisualization.qml",
         "    property color barColor: Theme.primary",
         "    property color barColor: Theme.secondary",
