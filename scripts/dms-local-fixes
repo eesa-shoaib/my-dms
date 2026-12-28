@@ -550,6 +550,56 @@ extra_patches = [
         "Theme.withAlpha(Theme.primary, Theme.stateLayerPressed)",
         "Theme.withAlpha(Theme.error, Theme.stateLayerPressed)",
     ),
+    (
+        "DCommon/Widgets/DButton.qml",
+        '        case "tonal":\n            return danger ? Style.errorContainer : Style.secondaryContainer;',
+        '        case "tonal":\n            return danger ? Style.errorContainer : Style.surfaceContainerHighest;',
+    ),
+    (
+        "DCommon/Widgets/DButton.qml",
+        '        case "outlined":\n        case "text":\n            return danger ? Style.error : Style.primary;',
+        '        case "outlined":\n        case "text":\n            return danger ? Style.error : Style.secondary;',
+    ),
+    (
+        "Modules/Notifications/Center/NotificationShortcutSlot.qml",
+        "    containerColor: checked ? Theme.primary : restColor\n    contentColor: checked ? Theme.onPrimary : Theme.onSurfaceVariant",
+        "    containerColor: checked ? Theme.secondary : restColor\n    contentColor: checked ? Theme.primary : Theme.secondary",
+    ),
+    (
+        "Modules/DDash/NotificationsTab.qml",
+        "restColor: Theme.foregroundColor(root.nested ? Theme.chipSurface : Theme.cardSurface, Theme.isFloatingWindow(root))",
+        "restColor: Theme.surfaceContainerHighest",
+    ),
+    (
+        "Modules/DDash/NotificationsTab.qml",
+        '            variant: "tonal"\n            enabled: root.currentTab === 0 ? NotificationService.notifications.length > 0 : NotificationService.historyList.length > 0',
+        '            variant: "tonal"\n            backgroundColor: enabled ? Theme.secondary : Theme.surfaceContainerHighest\n            textColor: enabled ? Theme.primary : Theme.onSurfaceVariant\n            enabled: root.currentTab === 0 ? NotificationService.notifications.length > 0 : NotificationService.historyList.length > 0',
+    ),
+    (
+        "Modules/DDash/Overview/MediaOverviewCard.qml",
+        "                contentColor: root.bento ? MediaAccentService.onAccentSecondaryContainer : MediaAccentService.onAccentContainer\n                containerColor: root.bento ? MediaAccentService.accentSecondaryContainer : MediaAccentService.accentContainer",
+        "                contentColor: Theme.primary\n                containerColor: Theme.secondary",
+    ),
+    (
+        "Modules/DDash/Overview/MediaOverviewCard.qml",
+        '                variant: root.bento ? "tonal" : "standard"\n                radius: Theme.buttonRadius(width, height, buttonSize, pressed, true)\n                containerColor: root.bento ? MediaAccentService.accentContainer : MediaAccentService.accentSecondaryContainer\n                contentColor: root.bento ? MediaAccentService.onAccentContainer : Theme.onSecondaryContainer',
+        '                variant: "tonal"\n                radius: Theme.buttonRadius(width, height, buttonSize, pressed, true)\n                containerColor: Theme.success\n                contentColor: Theme.primary',
+    ),
+    (
+        "DCommon/Widgets/DTabStrip.qml",
+        "                        if (row.connected)\n                            return current ? Style.onSurface : Style.onSurfaceVariant;\n                        return current ? Style.onSelectedContainer : Style.onSurfaceVariant;",
+        "                        if (row.connected)\n                            return current ? Style.secondary : Style.onSurfaceVariant;\n                        return current ? Style.secondary : Style.onSurfaceVariant;",
+    ),
+    (
+        "DCommon/Widgets/DTabStrip.qml",
+        "                        return current ? Style.selectedColor(true) : Style.foregroundColor(Style.hostChipSurface, true);",
+        "                        return Style.foregroundColor(Style.hostChipSurface, true);",
+    ),
+    (
+        "DCommon/Widgets/DTabStrip.qml",
+        "                                color: row.connected && tab.current ? Style.primary : tab.contentColor",
+        "                                color: row.connected && tab.current ? Style.secondary : tab.contentColor",
+    ),
 ]
 
 regex_files = [
